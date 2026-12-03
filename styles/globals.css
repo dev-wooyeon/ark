@@ -1204,3 +1204,18 @@
     padding-top: var(--space-2);
   }
 }
+
+.ark-resume-focus .ark-resume-project {
+  opacity: var(--resume-focus-opacity, 1);
+  transition: opacity 180ms ease-out;
+}
+.ark-resume-focus .ark-resume-project:focus-within,
+.ark-resume-focus .ark-resume-project:hover {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .ark-resume-focus .ark-resume-project {
+    opacity: 1;
+    transition: none;
+  }
+}

@@ -19,3 +19,20 @@ test('@smoke 이력서는 회사와 프로젝트, 성과, 회고 순서로 읽�
     page.getByRole('link', { name: '회고' }).first()
   ).toHaveAttribute('href', '/blog/payment-system-design');
 });
+
+test('맨 위와 맨 위로 복귀했을 때 첫 프로젝트가 선명해요', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/resume');
+  const first = page.locator('article.ark-resume-project').first();
+  await expect(first).toHaveCSS('opacity', '1');
+  await page
+    .getByRole('heading', { name: 'AI 에이전트 Skills' })
+    .scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      first.evaluate((element) => Number(getComputedStyle(element).opacity))
+    )
+    .toBeLessThan(0.3);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(first).toHaveCSS('opacity', '1');
+});

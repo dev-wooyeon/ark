@@ -1,6 +1,6 @@
 # 문서 인덱스
 
-Last updated: 2026-11-03
+Last updated: 2026-12-03
 
 이 인덱스는 현재 코드베이스와 함께 유지해야 하는 문서만 추적한다. 계속
 업데이트할 문서가 아니라면 삭제하거나, 오래 남겨야 하는 결정만 ADR로 옮긴다.
@@ -53,6 +53,7 @@ Last updated: 2026-11-03
 - `docs/adr/0052-use-repo-local-public-writing-review-workflow.md`
 - `docs/adr/0053-use-inline-table-of-contents-for-article-reading.md`
 - `docs/adr/0054-adopt-cool-paper-and-plum-accent-palette.md`
+- `docs/adr/0056-use-a-shared-navigation-grid.md`
 - `docs/blog-quality-guide.md`
 - `docs/content-publication-candidates.md`
 - `docs/database/db-schema.md`

@@ -1,3 +1,4 @@
+import ResumeFocus from './ResumeFocus';
 import { Metadata } from 'next';
 import {
   personalInfo,
@@ -36,6 +37,7 @@ function SummaryLink({ children, href }: { children: string; href: string }) {
 
 export default function ResumePage() {
   return (
+    <ResumeFocus>
       <main className="ark-resume" aria-labelledby="resume-name">
         <header className="ark-resume-intro">
           <div>
@@ -102,5 +104,6 @@ export default function ResumePage() {
           </dl>
         </section>
       </main>
+    </ResumeFocus>
   );
 }

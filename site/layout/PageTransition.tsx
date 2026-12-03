@@ -37,10 +37,10 @@ export default function PageTransition({
     prevPathRef.current = pathname;
   }, [pathname]);
 
-  const shouldTranslate = effectiveMotionMode === 'full';
+  const shouldTranslate = effectiveMotionMode === 'full' && isInitialized;
   const shouldAnimate = effectiveMotionMode !== 'off';
-  const canRunTransition = shouldAnimate && isInitialized;
-  const shouldBlur = effectiveMotionMode === 'full';
+  const canRunTransition = shouldAnimate;
+  const shouldBlur = shouldTranslate;
 
   if (!shouldAnimate) {
     return <div key={pathname}>{children}</div>;
