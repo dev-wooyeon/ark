@@ -26,20 +26,14 @@
   display: grid;
   min-height: calc(100dvh - 5rem);
   grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
-  column-gap: 2.5rem;
+  grid-template-rows: 1fr auto;
+  gap: 2rem 2.5rem;
   align-items: start;
 }
 
 .ark-site-identity {
-  display: flex;
   grid-column: 1;
   grid-row: 1;
-  pointer-events: none;
-  position: sticky;
-  top: 2.5rem;
-  align-self: start;
-  flex-direction: column;
-  height: calc(100dvh - 5rem);
 }
 
 .ark-site-brand-link {
@@ -62,17 +56,10 @@
 }
 
 .ark-site-footer {
-  grid-column: 1;
-  grid-row: 1;
-  position: sticky;
-  top: 2.5rem;
-  height: calc(100dvh - 5rem);
+  grid-column: 1 / -1;
+  grid-row: 2;
   align-self: end;
-}
-
-.ark-site-footer .ark-site-external-links {
-  height: 100%;
-  justify-content: flex-end;
+  justify-self: start;
 }
 
 .ark-home-statement {
@@ -80,9 +67,9 @@
   margin: 0;
   color: var(--color-text-primary);
   font-family: var(--font-sans-emoji);
-  font-size: var(--text-reading);
+  font-size: var(--text-base);
   font-weight: var(--font-medium);
-  line-height: var(--leading-prose);
+  line-height: 1.5rem;
   letter-spacing: -0.01em;
 }
 
@@ -167,13 +154,13 @@
 .ark-site-primary-link {
   display: block;
   color: var(--color-text-primary);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
   line-height: 1.5rem;
 }
 
 .ark-site-primary-link[aria-current='page'] {
-  font-weight: var(--font-semibold);
+  font-weight: var(--font-medium);
 }
 
 .ark-site-external-links {
@@ -185,7 +172,7 @@
 
 .ark-site-external-link {
   color: var(--color-text-primary);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--font-normal);
   line-height: 1.5rem;
 }
@@ -290,6 +277,13 @@
 /* ===== Local Fonts ===== */
 
 /* Pretendard - Base UI Font (variable) */
+@font-face {
+  font-family: 'Overused Grotesk';
+  src: url('/fonts/OverusedGrotesk-VF.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Pretendard';
   src: url('/fonts/PretendardVariable.woff2') format('woff2-variations');
@@ -1127,5 +1121,103 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Resume follows the reference's compact company / project / result columns. */
+.ark-resume {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.ark-resume h1,
+.ark-resume h2,
+.ark-resume h3 {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--font-medium);
+}
+.ark-resume h1 {
+  font-weight: var(--font-semibold);
+}
+.ark-resume p,
+.ark-resume ul,
+.ark-resume dd {
+  margin: 0;
+}
+.ark-resume-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+.ark-resume-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+.ark-resume-meta,
+.ark-resume-links {
+  font-size: var(--text-xs);
+}
+.ark-resume-projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.ark-resume-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+}
+.ark-resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.ark-resume ul {
+  list-style: none;
+  padding: 0;
+}
+.ark-resume li + li {
+  margin-top: var(--space-2);
+}
+.ark-resume li::before {
+  content: '– ';
+}
+@media (max-width: 767px) {
+  .ark-resume-intro {
+    flex-direction: column;
+    align-items: start;
+  }
+  .ark-resume-experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ark-resume-projects {
+    padding-top: var(--space-2);
+  }
+}
+
+.ark-resume-links a {
+  transition:
+    text-decoration-color 180ms ease-out,
+    text-underline-offset 180ms ease-out;
+}
+
+.ark-resume-links a:hover,
+.ark-resume-links a:focus-visible {
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ark-resume-links a {
+    transition: none;
   }
 }

@@ -34,9 +34,6 @@ describe('AppShell', () => {
     expect(container.querySelector('footer')).toContainElement(
       screen.getByLabelText('Ark 외부 링크')
     );
-    expect(
-      container.querySelector('[data-page-layout="home"]')
-    ).toBeInTheDocument();
   });
 
   it('treats existing post routes as part of Archive without a header mark', () => {

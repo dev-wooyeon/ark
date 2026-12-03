@@ -11,10 +11,10 @@ describe('HomePage', () => {
         return (
           element?.tagName === 'P' &&
           element.textContent?.includes(
-            'Building backend systems with less complexity and more trust.'
+            'Notes from work and life.'
           ) === true &&
           element.textContent?.includes(
-            'Currently building @9.81park.'
+            'Building backend systems at @9.81park.'
           ) === true
         );
       })

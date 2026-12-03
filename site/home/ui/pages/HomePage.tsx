@@ -1,7 +1,7 @@
 const HOME_STATEMENT =
-  'Building backend systems with less complexity and more trust.';
+  'Notes from work and life.';
 
-const HOME_CONTEXT = 'Currently building';
+const HOME_CONTEXT = 'Building backend systems at';
 const PARK_SERVICE_URL = 'https://www.981park.com';
 
 export default function HomePage() {
@@ -12,8 +12,6 @@ export default function HomePage() {
           {HOME_STATEMENT}
         </h1>
         <p className="ark-home-statement">
-          {HOME_STATEMENT}
-          <br />
           {HOME_CONTEXT}{' '}
           <a
             className="ark-home-statement-service-link"
@@ -24,6 +22,8 @@ export default function HomePage() {
             @9.81park
           </a>
           .
+          <br />
+          {HOME_STATEMENT}
         </p>
       </section>
     </main>

@@ -58,7 +58,7 @@ test.describe('Article shell regression', () => {
     expect(typography.titleFontSize).toBe(
       testInfo.project.use.isMobile ? '26px' : '30px'
     );
-    expect(typography.proseFontSize).toBe('14px');
+    expect(typography.proseFontSize).toBe('16px');
   });
 
   test('wide tables stay inside the mobile article viewport', async ({
@@ -124,4 +124,26 @@ test.describe('Article shell regression', () => {
       })
       .toBeGreaterThan(0);
   });
+});
+
+test('서버 렌더링 본문은 JavaScript 없이도 읽을 수 있어요', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto('/resume');
+    await expect(page.getByRole('heading', { name: '박은우' })).toBeVisible();
+    const hidden = await page.locator('main').evaluate((element) => {
+      let current: Element | null = element;
+      while (current) {
+        if (getComputedStyle(current).opacity === '0') return true;
+        current = current.parentElement;
+      }
+      return false;
+    });
+    expect(hidden).toBe(false);
+  } finally {
+    await context.close();
+  }
 });

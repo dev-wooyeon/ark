@@ -1,29 +1,15 @@
-/* Article pages keep the navigation rail under the identity on every non-mobile viewport. */
-@media (min-width: 640px) {
-  .ark-site-grid[data-page-layout='content'] {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 8fr);
-  }
-
-  .ark-site-grid[data-page-layout='content'] .ark-site-navigation {
-    grid-column: 1;
-    grid-row: 1;
-    position: sticky;
-    top: 2.5rem;
-    align-self: start;
-    padding-top: 4.5rem;
-  }
-
-  .ark-site-grid[data-page-layout='content'] .ark-site-content {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .ark-site-grid[data-page-layout='content'] .ark-article {
+@media (min-width: 768px) {
+  .ark-article {
     padding-top: 0;
   }
 
-  .ark-site-grid[data-page-layout='content'] .ark-article-container {
-    margin-right: 0;
-    margin-left: 0;
+  .ark-article-container {
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
   }
 }

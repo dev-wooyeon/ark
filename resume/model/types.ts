@@ -69,8 +69,8 @@ export interface ResumeHighlight {
 
 export interface ResumeSummaryProject {
   title: string;
-  summary: string;
-  description: string;
+  role?: string;
+  achievements: [string, string, string];
   links?: ProjectLink[];
 }
 
