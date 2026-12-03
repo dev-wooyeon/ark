@@ -53,7 +53,7 @@ test.describe('Home and archive', () => {
     await expect(
       page.locator('main p').filter({
         hasText:
-          'Building backend systems with less complexity and more trust.',
+          'Notes from work and life.',
       })
     ).toBeVisible();
     const serviceLink = page.getByRole('link', { name: '@9.81park' });

@@ -21,7 +21,7 @@ test.describe('Storage fallback', () => {
     await page.goto('/');
     await expect(
       page.locator('main p').filter({
-        hasText: 'Building backend systems with less complexity and more trust.',
+        hasText: 'Notes from work and life.',
       })
     ).toBeVisible();
     await expect(
