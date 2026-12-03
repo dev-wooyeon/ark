@@ -52,10 +52,10 @@ test.describe('Mobile navigation', () => {
     }
 
     expect(githubBox.y).toBeGreaterThanOrEqual(footerBox.y);
-    expect(emailBox.y).toBe(githubBox.y);
+    expect(emailBox.y).toBeGreaterThan(githubBox.y);
   });
 
-  test('모바일 홈은 레일과 우측 hero를 분리해 배치해요', async ({ page }) => {
+  test('모바일 홈은 로고와 탐색 아래에 소개를 배치해요', async ({ page }) => {
     await page.goto('/');
 
     const brand = await page
@@ -76,11 +76,10 @@ test.describe('Mobile navigation', () => {
 
     expect(brand.x).toBe(16);
     expect(brand.y).toBe(40);
-    expect(statement.x).toBeGreaterThan(100);
-    expect(statement.y).toBeLessThan(120);
-    expect(resume.x).toBe(16);
-    expect(resume.y).toBeGreaterThan(brand.y);
-    expect(resume.y).toBeLessThan(240);
+    expect(statement.x).toBe(brand.x);
+    expect(resume.x).toBeGreaterThan(brand.x + brand.width);
+    expect(resume.y).toBe(brand.y);
+    expect(statement.y).toBeGreaterThan(resume.y + resume.height);
     expect(github.x).toBe(16);
     expect(github.y).toBeGreaterThan(resume.y);
   });

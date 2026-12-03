@@ -11,7 +11,7 @@ describe('Ark paper token definitions', () => {
     expect(tokensContent).toContain('--text-md: 1.0625rem;');
     expect(tokensContent).toContain('--text-lg: 1.25rem;');
     expect(tokensContent).toContain('--text-meta: 0.75rem;');
-    expect(tokensContent).toContain('--text-reading: 0.875rem;');
+    expect(tokensContent).toContain('--text-reading: 1rem;');
     expect(tokensContent).toContain('--text-prose-h1: 1.375rem;');
     expect(tokensContent).toContain('--color-code-inline-bg: #d8d8dc;');
   });

@@ -58,7 +58,7 @@ test.describe('Article shell regression', () => {
     expect(typography.titleFontSize).toBe(
       testInfo.project.use.isMobile ? '26px' : '30px'
     );
-    expect(typography.proseFontSize).toBe('14px');
+    expect(typography.proseFontSize).toBe('16px');
   });
 
   test('wide tables stay inside the mobile article viewport', async ({

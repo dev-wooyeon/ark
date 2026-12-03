@@ -71,7 +71,6 @@ export default function AppShell({ children }: AppShellProps) {
       <div
         data-page-scroll-container
         data-page-scroll-mode="document"
-        data-page-layout={pathname === '/' ? 'home' : 'content'}
         className="ark-site-grid"
       >
         <aside className="ark-site-identity">
@@ -85,12 +84,6 @@ export default function AppShell({ children }: AppShellProps) {
             </Link>
           </header>
         </aside>
-
-        <div className="ark-site-content">{children}</div>
-
-        <footer className="ark-site-footer">
-          <ExternalLinks />
-        </footer>
 
         <nav aria-label="Ark 주요 탐색" className="ark-site-navigation">
           {PRIMARY_LINKS.map((item) => {
@@ -108,6 +101,12 @@ export default function AppShell({ children }: AppShellProps) {
             );
           })}
         </nav>
+
+        <div className="ark-site-content">{children}</div>
+
+        <footer className="ark-site-footer">
+          <ExternalLinks />
+        </footer>
       </div>
     </div>
   );

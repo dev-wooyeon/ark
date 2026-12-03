@@ -26,20 +26,14 @@
   display: grid;
   min-height: calc(100dvh - 5rem);
   grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
-  column-gap: 2.5rem;
+  grid-template-rows: 1fr auto;
+  gap: 2rem 2.5rem;
   align-items: start;
 }
 
 .ark-site-identity {
-  display: flex;
   grid-column: 1;
   grid-row: 1;
-  pointer-events: none;
-  position: sticky;
-  top: 2.5rem;
-  align-self: start;
-  flex-direction: column;
-  height: calc(100dvh - 5rem);
 }
 
 .ark-site-brand-link {
@@ -62,17 +56,10 @@
 }
 
 .ark-site-footer {
-  grid-column: 1;
-  grid-row: 1;
-  position: sticky;
-  top: 2.5rem;
-  height: calc(100dvh - 5rem);
+  grid-column: 1 / -1;
+  grid-row: 2;
   align-self: end;
-}
-
-.ark-site-footer .ark-site-external-links {
-  height: 100%;
-  justify-content: flex-end;
+  justify-self: start;
 }
 
 .ark-home-statement {
@@ -80,9 +67,9 @@
   margin: 0;
   color: var(--color-text-primary);
   font-family: var(--font-sans-emoji);
-  font-size: var(--text-reading);
+  font-size: var(--text-base);
   font-weight: var(--font-medium);
-  line-height: var(--leading-prose);
+  line-height: 1.5rem;
   letter-spacing: -0.01em;
 }
 
@@ -167,13 +154,13 @@
 .ark-site-primary-link {
   display: block;
   color: var(--color-text-primary);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
   line-height: 1.5rem;
 }
 
 .ark-site-primary-link[aria-current='page'] {
-  font-weight: var(--font-semibold);
+  font-weight: var(--font-medium);
 }
 
 .ark-site-external-links {
@@ -185,7 +172,7 @@
 
 .ark-site-external-link {
   color: var(--color-text-primary);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--font-normal);
   line-height: 1.5rem;
 }
@@ -290,6 +277,13 @@
 /* ===== Local Fonts ===== */
 
 /* Pretendard - Base UI Font (variable) */
+@font-face {
+  font-family: 'Overused Grotesk';
+  src: url('/fonts/OverusedGrotesk-VF.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Pretendard';
   src: url('/fonts/PretendardVariable.woff2') format('woff2-variations');
