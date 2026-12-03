@@ -1123,3 +1123,84 @@
     transform: translateY(0);
   }
 }
+
+
+/* Resume follows the reference's compact company / project / result columns. */
+.ark-resume {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.ark-resume h1,
+.ark-resume h2,
+.ark-resume h3 {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--font-medium);
+}
+.ark-resume h1 {
+  font-weight: var(--font-semibold);
+}
+.ark-resume p,
+.ark-resume ul,
+.ark-resume dd {
+  margin: 0;
+}
+.ark-resume-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+.ark-resume-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+.ark-resume-meta,
+.ark-resume-links {
+  font-size: var(--text-xs);
+}
+.ark-resume-projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.ark-resume-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+}
+.ark-resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.ark-resume ul {
+  list-style: none;
+  padding: 0;
+}
+.ark-resume li + li {
+  margin-top: var(--space-2);
+}
+.ark-resume li::before {
+  content: '– ';
+}
+@media (max-width: 767px) {
+  .ark-resume-intro {
+    flex-direction: column;
+    align-items: start;
+  }
+  .ark-resume-experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ark-resume-projects {
+    padding-top: var(--space-2);
+  }
+}

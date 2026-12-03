@@ -74,34 +74,21 @@ export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
     period: '2023 - 현재',
     projects: [
       {
-        title: '데이터 분석 자동화',
-        summary: '운영 분석을 셀프서비스로 전환',
-        description:
-          '운영 DB를 직접 조회하던 흐름을 CDC 기반 분석 파이프라인으로 바꿔, 1-2시간 걸리던 분석 요청을 즉시 조회할 수 있게 했습니다.',
-        links: [
-          {
-            label: '회고',
-            href: '/blog/data-analysis-pipeline-poc',
-          },
-        ],
-      },
-      {
-        title: 'IoT 플랫폼 재설계',
-        summary: '확장을 고려한 시스템 경계 정리',
-        description:
-          '새로운 파크와 서비스가 추가돼도 변경 범위를 예측할 수 있도록 도메인 경계를 나누고, 기존 시스템은 점진적으로 전환하는 구조를 설계했습니다.',
-        links: [
-          {
-            label: '회고',
-            href: '/blog/platform-system-review',
-          },
+        title: '레거시 시스템 청산',
+        role: '분석·전환·종료 · 단독 담당',
+        achievements: [
+          'APM·로그·Trace로 실제 호출과 외부 연동 사용 여부를 분석',
+          '사용 여부가 불명확한 기능은 Feature Toggle로 분리하고 단계적으로 종료',
+          '레거시 서버 12대를 종료해 월 $3,600 유지비 제거',
         ],
       },
       {
         title: '에러 분석 자동화',
-        summary: '반복 장애 분석을 리포트로 전환',
-        description:
-          '로그, TraceId, API 경로, 코드 맥락을 하나의 리포트로 묶어 운영자가 우선순위를 빠르게 판단할 수 있게 했습니다.',
+        achievements: [
+          '로그·TraceId·API 경로·코드 링크를 한 리포트로 통합',
+          '1분 주기로 에러 Trace를 수집하고 동일 사건의 발생 횟수와 관측 내용 정리',
+          '긴급도 분류와 소스 코드 맥락을 함께 제공해 대응 우선순위 판단 지원',
+        ],
       },
     ],
   },
@@ -112,9 +99,12 @@ export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
     projects: [
       {
         title: '지급대행 플랫폼 구축',
-        summary: '거래, 정산, 송금 책임 분리',
-        description:
-          '3인 팀의 PL로 참여해 30개 이상 테이블과 19개 API를 설계하고, 초기 고객사 연동까지 이어지는 지급대행 흐름을 구축했습니다.',
+        role: '프로젝트 리드 · 백엔드 3인',
+        achievements: [
+          '거래·정산·송금 책임을 분리하고 30개 이상 테이블을 도메인 기준으로 재설계',
+          '핵심 로직 테스트 100개 이상과 CI 자동 검증으로 변경 영향 확인',
+          '기획팀·고객사와 범위와 일정을 조율해 주어진 일정 내 고객사 연동 완료',
+        ],
         links: [
           {
             label: '회고',
@@ -124,9 +114,12 @@ export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
       },
       {
         title: '차액 정산 자동화',
-        summary: '대량 정산 기준을 시스템화',
-        description:
-          '반기마다 400만 건 이상을 수작업으로 비교하던 정산을 자동화해, 과거 거래 소급 정산까지 하루 안에 처리할 수 있게 했습니다.',
+        role: '설계·구현 · 단독 담당',
+        achievements: [
+          '반기별 400만 건 이상 정책 데이터를 자산화하고 배치 입력으로 DB 입출력을 약 4천 회로 축소',
+          '원천 스냅샷과 구간 변경 이력을 보존해 과거 거래의 소급 정산 지원',
+          '거래 시점과 정책 이력을 매칭해 차액 계산과 정산 결과 추적 가능',
+        ],
         links: [
           {
             label: '회고',
@@ -136,9 +129,11 @@ export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
       },
       {
         title: '백오피스 성능 개선',
-        summary: '반복 조회의 대기 시간 축소',
-        description:
-          '병목 쿼리와 N+1을 정리하고 페이지네이션을 개선해, 주요 조회 응답 시간을 15초에서 2초로 줄였습니다.',
+        achievements: [
+          '병목 쿼리·N+1·페이지네이션 개선으로 주요 조회 시간을 15초에서 2초로 단축',
+          '정산 집계·상태 전환·리포트 생성을 자동화해 주당 4시간 이상 운영 업무 절감',
+          '긴급·일반 알림을 분리해 장애 발생 시 5분 이내 인지·대응 가능',
+        ],
         links: [
           {
             label: '회고',
@@ -154,9 +149,12 @@ export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
     projects: [
       {
         title: '실시간 CTR 집계 파이프라인',
-        summary: '이벤트를 실시간 지표로 전환',
-        description:
-          'Kafka, Flink, ClickHouse로 impression과 click 이벤트를 집계하고, ClickHouse Materialized View 중심으로 조회 구조를 단순화했습니다.',
+        role: '개인 프로젝트',
+        achievements: [
+          'Kafka·Flink로 지연 이벤트를 고려한 Event Time 기반 CTR 집계 구성',
+          'Redis와 Serving API를 제거하고 ClickHouse MV로 통합해 약 1GB 메모리 확보',
+          'M1 8GB 로컬 환경에서 평균 초당 1~2만 건, 스파이크 약 5.5만 건 처리',
+        ],
         links: [
           {
             label: '구축기',
@@ -166,6 +164,80 @@ export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
             label: '성능개선기',
             href: '/blog/macbook-air-m1-life',
           },
+        ],
+      },
+    ],
+  },
+];
+
+export const resumeAdditionalSections: ResumeSummaryExperience[] = [
+  {
+    company: '활동',
+    roleLines: [],
+    projects: [
+      {
+        title: '착착 · chakchak',
+        role: '개인 서비스 개발·운영',
+        achievements: [
+          '포켓몬 띠부씰 수집과 구매·판매·교환 의도를 관리하는 모바일 도감 서비스 운영',
+          '거래 상태와 공유 PNG에 같은 라벨을 적용해 이미지의 거래 의도를 명확히 전달',
+          '회원가입 전 도감을 사용할 수 있게 진입 순서를 바꾸고 자체 테스트 흐름을 5~6단계에서 2단계로 축소',
+        ],
+        links: [
+          { label: '서비스', href: 'https://ddibu-chakchak.vercel.app' },
+          { label: '개발 회고', href: '/blog/chakchak-build-retrospective' },
+        ],
+      },
+      {
+        title: '주니어 개발자 멘토링',
+        role: '인프런·오픈채팅',
+        achievements: [
+          '누적 100회 이상 취업준비생과 주니어 개발자의 커리어 멘토링 진행',
+          '이력서·포트폴리오에서 경험과 기술적 판단을 설명하는 방식에 피드백 제공',
+          '기술 문제 해결과 학습 방향을 함께 검토하며 지식과 경험 공유',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'AI 활용',
+    roleLines: ['작업 설계·검증·지식 관리'],
+    projects: [
+      {
+        title: 'AI 에이전트 Skills',
+        role: '공개 저장소 관리',
+        achievements: [
+          '계획·검증·Git 전달·인계를 재사용 가능한 Skill로 정리하고 Codex와 Claude Code에서 활용',
+          '반복 업무를 관찰해 지침·스크립트·자동화 중 적절한 실행 방식을 선택하는 기준 정리',
+          '작업 목표·성공 조건·권한 범위를 명시하고 코드·로그·테스트 증거로 완료를 판단하는 흐름 개선',
+        ],
+        links: [
+          { label: 'GitHub', href: 'https://github.com/dev-wooyeon/skills' },
+          { label: '워크플로우 회고', href: '/blog/ai-skills-workflow' },
+        ],
+      },
+      {
+        title: 'LLM Wiki',
+        role: '지식의 근거와 최신성 관리',
+        achievements: [
+          '원문·초안·검증된 지식을 나눠 모델의 추정이 확정된 지식으로 쌓이는 문제에 대응',
+          '출처·최신성·기존 문서와의 충돌을 확인한 뒤 재사용할 지식으로 승격하는 절차 설계',
+          'Markdown 기반 지식 저장소를 만들며 필요한 문맥을 찾아 다음 작업에 연결하는 방법 실험',
+        ],
+        links: [
+          { label: '구축 회고', href: '/blog/llm-wiki-build-retrospective' },
+        ],
+      },
+      {
+        title: 'AI와 함께 배우는 방식',
+        role: '제품 구현과 회고를 통한 학습',
+        achievements: [
+          '제품을 직접 구현하며 프롬프트·컨텍스트·도구 실행·검증이 결과 품질에 미치는 영향 관찰',
+          '전체 자료를 반복 입력하는 대신 현재 목표에 필요한 코드·로그·결정만 제공하는 방식으로 개선',
+          '실패한 시도와 판단 기준을 회고로 남기고 다음 구현과 Skill에 반영하며 역량 축적',
+        ],
+        links: [
+          { label: '활용 회고', href: '/blog/ai-workflow-after-100m-tokens' },
         ],
       },
     ],
