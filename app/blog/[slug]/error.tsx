@@ -1,22 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
 import { RouteError } from '@/ui';
-import { AnalyticsEvents, trackEvent } from '@/infra/analytics/lib/analytics';
 
 interface BlogPostErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
-export default function Error({ error, reset }: BlogPostErrorProps) {
-  useEffect(() => {
-    trackEvent(AnalyticsEvents.error, {
-      source: 'route_blog_post',
-      message: error.message,
-    });
-  }, [error]);
-
+export default function Error({ reset }: BlogPostErrorProps) {
   return (
     <RouteError
       title="게시글을 표시할 수 없습니다"

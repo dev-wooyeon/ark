@@ -1,22 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
 import { RouteError } from '@/ui';
-import { AnalyticsEvents, trackEvent } from '@/infra/analytics/lib/analytics';
 
 interface BlogErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
-export default function Error({ error, reset }: BlogErrorProps) {
-  useEffect(() => {
-    trackEvent(AnalyticsEvents.error, {
-      source: 'route_blog',
-      message: error.message,
-    });
-  }, [error]);
-
+export default function Error({ reset }: BlogErrorProps) {
   return (
     <RouteError
       title="블로그 목록을 불러오지 못했습니다"

@@ -68,7 +68,6 @@ flowchart LR
 
 - 글은 저장소의 MDX와 메타데이터를 사용합니다.
 - 조회수는 Supabase에 저장하고 조회합니다.
-- Umami 연동 코드는 남아 있지만, 자체 호스팅 대시보드는 운영하지 않습니다.
 
 <br />
 
@@ -80,7 +79,7 @@ ark/
 ├── 📁 blog/                    # 글 도메인
 ├── 📁 resume/                  # 이력서 도메인
 ├── 📁 site/                    # 홈, AppShell, provider, site config
-├── 📁 infra/                   # Supabase, Umami, SEO integration
+├── 📁 infra/                   # Supabase, SEO integration
 ├── 📁 ui/                      # 도메인 지식 없는 UI/레이아웃/모션
 ├── 📁 styles/                  # 전역 스타일과 토큰
 ├── 📁 tests/

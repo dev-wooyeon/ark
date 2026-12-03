@@ -11,9 +11,6 @@ import {
   TableOfContents,
   GiscusComments,
 } from '@/blog/ui/components';
-import PostViewTracker from '@/infra/analytics/components/PostViewTracker';
-import DwellTimeTracker from '@/infra/analytics/components/DwellTimeTracker';
-import ScrollDepthTracker from '@/infra/analytics/components/ScrollDepthTracker';
 import JsonLd from '@/infra/seo/JsonLd';
 import { getMDXComponents } from '@/blog/ui/mdx/components';
 import { SITE_AUTHOR, createSiteUrl } from '@/site/config/site';
@@ -137,13 +134,6 @@ export default async function BlogPostPage({
   return (
     <>
       <ReadingProgress />
-      <PostViewTracker
-        slug={post.slug}
-        category={post.category}
-        tags={post.tags}
-      />
-      <DwellTimeTracker slug={post.slug} />
-      <ScrollDepthTracker slug={post.slug} />
 
       <article className="ark-article">
         <Container size="md" className="ark-article-container">

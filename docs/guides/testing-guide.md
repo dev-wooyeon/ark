@@ -17,10 +17,6 @@
 
 ### lib
 
-- `infra/analytics/lib/analytics.test.ts`
-  - GA ID 부재/부재 조건에서 이벤트 미발송
-  - trackEvent, trackPageView 실 발송 가드
-
 - `blog/services/post-repository.test.ts`
   - 정렬/시리즈 조회/SKU 슬러그 수집
 

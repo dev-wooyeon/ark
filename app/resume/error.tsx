@@ -1,22 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
 import { RouteError } from '@/ui';
-import { AnalyticsEvents, trackEvent } from '@/infra/analytics/lib/analytics';
 
 interface ResumeErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
-export default function Error({ error, reset }: ResumeErrorProps) {
-  useEffect(() => {
-    trackEvent(AnalyticsEvents.error, {
-      source: 'route_resume',
-      message: error.message,
-    });
-  }, [error]);
-
+export default function Error({ reset }: ResumeErrorProps) {
   return (
     <RouteError
       title="이력서 정보를 불러오지 못했습니다"

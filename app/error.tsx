@@ -1,22 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
 import { RouteError } from '@/ui';
-import { AnalyticsEvents, trackEvent } from '@/infra/analytics/lib/analytics';
 
 interface RootErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
-export default function Error({ error, reset }: RootErrorProps) {
-  useEffect(() => {
-    trackEvent(AnalyticsEvents.error, {
-      source: 'route_home',
-      message: error.message,
-    });
-  }, [error]);
-
+export default function Error({ reset }: RootErrorProps) {
   return (
     <RouteError
       title="홈 화면을 불러오지 못했습니다"
