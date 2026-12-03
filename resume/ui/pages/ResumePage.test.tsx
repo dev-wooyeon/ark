@@ -20,10 +20,13 @@ describe('ResumePage', () => {
       'href',
       'mailto:une@kakao.com'
     );
-    expect(screen.getByText('IoT Team', { exact: true })).toBeVisible();
+    expect(
+      screen.getByText('Connectivity Platform', { exact: true })
+    ).toBeVisible();
     expect(screen.getByText('PG Platform Team', { exact: true })).toBeVisible();
     expect(screen.queryByRole('link', { name: '@9.81park' })).toBeNull();
-    expect(screen.getByRole('heading', { name: '모노리스' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: '디에스엠' })).toBeVisible();
+    expect(screen.getByText('모노리스 사업부', { exact: true })).toBeVisible();
     expect(screen.getByRole('heading', { name: '엑심베이' })).toBeVisible();
     expect(
       screen.getByRole('heading', { name: '개인 프로젝트' })
@@ -31,7 +34,9 @@ describe('ResumePage', () => {
     expect(
       screen.queryByRole('heading', { name: '데이터 분석 자동화' })
     ).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'IoT 플랫폼 재설계' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'IoT 플랫폼 재설계' })
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: '실시간 CTR 집계 파이프라인' })
     ).toBeVisible();

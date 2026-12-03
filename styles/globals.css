@@ -1124,7 +1124,6 @@
   }
 }
 
-
 /* Resume follows the reference's compact company / project / result columns. */
 .ark-resume {
   font-size: var(--text-sm);
@@ -1205,17 +1204,20 @@
   }
 }
 
-.ark-resume-focus .ark-resume-project {
-  opacity: var(--resume-focus-opacity, 1);
-  transition: opacity 180ms ease-out;
+.ark-resume-links a {
+  transition:
+    text-decoration-color 180ms ease-out,
+    text-underline-offset 180ms ease-out;
 }
-.ark-resume-focus .ark-resume-project:focus-within,
-.ark-resume-focus .ark-resume-project:hover {
-  opacity: 1;
+
+.ark-resume-links a:hover,
+.ark-resume-links a:focus-visible {
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.3em;
 }
-@media (prefers-reduced-motion: reduce), print {
-  .ark-resume-focus .ark-resume-project {
-    opacity: 1;
+
+@media (prefers-reduced-motion: reduce) {
+  .ark-resume-links a {
     transition: none;
   }
 }

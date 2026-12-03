@@ -8,54 +8,41 @@ export default function ResumeFocus({ children }: { children: ReactNode }) {
   const motionMode = useEffectiveMotionMode();
 
   useEffect(() => {
-    const element = root.current;
     if (
-      !element ||
+      !root.current ||
       motionMode !== 'full' ||
-      typeof ResizeObserver === 'undefined'
-    )
+      !('IntersectionObserver' in window)
+    ) {
       return;
+    }
 
-    const projects = Array.from(
-      element.querySelectorAll<HTMLElement>('.ark-resume-project')
-    );
-    let frame = 0;
-    function update() {
-      frame = 0;
-      const center = window.innerHeight * 0.45;
-      const range = window.innerHeight * 0.4;
-      for (const project of projects) {
-        const rect = project.getBoundingClientRect();
-        const distance = Math.max(rect.top - center, center - rect.bottom, 0);
-        const centerOpacity = 1 - Math.min(distance / range, 1) * 0.82;
-        const entryOpacity =
-          project === projects[0] ? 1 - Math.max(window.scrollY, 0) / range : 0;
-        const opacity = Math.max(centerOpacity, entryOpacity);
-        project.style.setProperty('--resume-focus-opacity', String(opacity));
+    const animations: Animation[] = [];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        animations.push(
+          entry.target.animate(
+            [{ transform: 'translateY(8px)' }, { transform: 'translateY(0)' }],
+            { duration: 250, easing: 'ease-out' }
+          )
+        );
+      }
+    });
+
+    for (const section of root.current.querySelectorAll(
+      '.ark-resume-experience'
+    )) {
+      if (section.getBoundingClientRect().top >= window.innerHeight) {
+        observer.observe(section);
       }
     }
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-    const observer = new ResizeObserver(schedule);
-    observer.observe(element);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    update();
+
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      window.cancelAnimationFrame(frame);
-      for (const project of projects) {
-        project.style.removeProperty('--resume-focus-opacity');
-      }
+      for (const animation of animations) animation.cancel();
     };
   }, [motionMode]);
 
-  return (
-    <div ref={root} className="ark-resume-focus">
-      {children}
-    </div>
-  );
+  return <div ref={root}>{children}</div>;
 }

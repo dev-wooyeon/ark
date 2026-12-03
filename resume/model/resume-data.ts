@@ -69,8 +69,8 @@ export const resumeHighlights: ResumeHighlight[] = [
 
 export const resumeSummaryExperiences: ResumeSummaryExperience[] = [
   {
-    company: '모노리스',
-    roleLines: ['IoT Team'],
+    company: '디에스엠',
+    roleLines: ['모노리스 사업부', 'Connectivity Platform'],
     period: '2023 - 현재',
     projects: [
       {
