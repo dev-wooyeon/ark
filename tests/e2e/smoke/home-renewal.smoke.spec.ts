@@ -29,18 +29,26 @@ test.describe('Home and archive', () => {
     expect(resume.y).toBe(40);
   });
 
-  test('공통 탐색은 이력서와 글 상세까지 같은 열에 있어요', async ({ page }) => {
+  test('공통 탐색은 이력서와 글 상세까지 같은 열에 있어요', async ({
+    page,
+  }) => {
     await page.goto('/');
     const navigation = page.getByLabel('Ark 주요 탐색');
-    const x = () => navigation.evaluate((element) => element.getBoundingClientRect().left);
+    const x = () =>
+      navigation.evaluate((element) => element.getBoundingClientRect().left);
     const initial = await x();
     await navigation.getByRole('link', { name: 'Resume' }).click();
     await expect(page.getByRole('heading', { name: '박은우' })).toBeVisible();
-    expect(Math.abs(await x() - initial)).toBeLessThan(16);
+    expect(Math.abs((await x()) - initial)).toBeLessThan(16);
     await navigation.getByRole('link', { name: 'Archive' }).click();
-    await page.locator('main a[href^="/blog/"]').first().click();
+    await expect(page).toHaveURL(/\/archive$/);
+    await page
+      .getByRole('region', { name: '글 아카이브' })
+      .getByRole('link')
+      .first()
+      .click();
     await expect(page.locator('.ark-article-title')).toBeVisible();
-    expect(Math.abs(await x() - initial)).toBeLessThan(16);
+    expect(Math.abs((await x()) - initial)).toBeLessThan(16);
     await page.getByRole('link', { name: 'ark 홈으로 이동' }).click();
     await expect(page).toHaveURL(/\/$/);
   });
@@ -52,8 +60,7 @@ test.describe('Home and archive', () => {
 
     await expect(
       page.locator('main p').filter({
-        hasText:
-          'Notes from work and life.',
+        hasText: 'Notes from work and life.',
       })
     ).toBeVisible();
     const serviceLink = page.getByRole('link', { name: '@9.81park' });

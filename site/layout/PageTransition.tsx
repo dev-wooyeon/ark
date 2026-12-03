@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useAnimationControls } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useRef, useEffect, useState } from 'react';
 import { useMotionMode } from '@/ui/motion/model/motion-mode';
@@ -39,8 +39,16 @@ export default function PageTransition({
 
   const shouldTranslate = effectiveMotionMode === 'full' && isInitialized;
   const shouldAnimate = effectiveMotionMode !== 'off';
-  const canRunTransition = shouldAnimate;
+  const canRunTransition = shouldAnimate && isInitialized;
+  const controls = useAnimationControls();
   const shouldBlur = shouldTranslate;
+
+  useEffect(() => {
+    if (!canRunTransition) return;
+    controls.set('initial');
+    void controls.start('animate');
+    return () => controls.stop();
+  }, [canRunTransition, controls, pathname]);
 
   if (!shouldAnimate) {
     return <div key={pathname}>{children}</div>;
@@ -71,8 +79,8 @@ export default function PageTransition({
   return (
     <motion.div
       key={pathname}
-      initial={canRunTransition ? 'initial' : false}
-      animate={canRunTransition ? 'animate' : undefined}
+      initial={false}
+      animate={controls}
       exit={canRunTransition ? 'exit' : undefined}
       variants={variants}
       transition={
