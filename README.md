@@ -53,15 +53,22 @@
 
 ## 🏗 시스템 아키텍처
 
-현재 운영 기준 아키텍처는 아래와 같습니다.
+블로그의 콘텐츠와 조회수 처리 흐름은 다음과 같습니다.
 
-![flow](/public/flow.png)
+```mermaid
+flowchart LR
+  browser[사용자 브라우저] -->|페이지 요청| app
+  subgraph vercel[Vercel]
+    app[Ark · Next.js] --> posts[MDX와 메타데이터]
+    app --> views[조회수 서버 액션]
+  end
+  app -->|페이지 응답| browser
+  views -->|조회 및 기록| supabase[(Supabase · 조회수)]
+```
 
-핵심 포인트:
-
-- 블로그 앱(`아크`)과 분석 대시보드(`Umami`)는 각각 Vercel에 분리 배포합니다.
-- 블로그 코드에서는 `NEXT_PUBLIC_UMAMI_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`만 설정하면 Umami 스크립트가 자동 로드됩니다.
-- Umami 커스텀 이벤트는 스크립트 초기화 전 큐에 적재되고, 로드 완료 후 자동으로 flush됩니다.
+- 글은 저장소의 MDX와 메타데이터를 사용합니다.
+- 조회수는 Supabase에 저장하고 조회합니다.
+- Umami 연동 코드는 남아 있지만, 자체 호스팅 대시보드는 운영하지 않습니다.
 
 <br />
 
