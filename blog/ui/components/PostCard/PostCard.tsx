@@ -43,9 +43,9 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
         >
           {formatArchiveDate(post.date)}
         </time>
-        <h3 className="m-0 min-w-0 text-base font-normal leading-7 tracking-normal text-[var(--color-text-primary)] transition-colors duration-[var(--duration-200)] ease-[var(--ease-default)] group-hover:text-[var(--color-text-secondary)] group-focus-visible:text-[var(--color-text-secondary)]">
+        <h2 className="m-0 min-w-0 text-base font-normal leading-7 tracking-normal text-[var(--color-text-primary)] transition-colors duration-[var(--duration-200)] ease-[var(--ease-default)] group-hover:text-[var(--color-text-secondary)] group-focus-visible:text-[var(--color-text-secondary)]">
           {post.title}
-        </h3>
+        </h2>
       </Link>
     );
   }

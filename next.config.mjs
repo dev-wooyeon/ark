@@ -6,7 +6,7 @@ import rehypeSlug from 'rehype-slug';
 const prettyCodeOptions = {
   theme: 'github-dark',
   keepBackground: true,
-  defaultLang: 'plaintext',
+  defaultLang: { block: 'plaintext' },
 };
 
 /** @type {import('next').NextConfig} */

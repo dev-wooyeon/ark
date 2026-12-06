@@ -31,6 +31,7 @@ export interface FeedFrontmatter {
   visibility?: PostVisibility;
   tags?: string[];
   image?: string;
+  shareImage?: { src: string; alt: string };
   readingTime?: number;
   featured?: boolean;
   transliteratedTitle?: string;

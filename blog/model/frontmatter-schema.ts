@@ -18,6 +18,12 @@ export const FeedFrontmatterSchema = z.object({
   visibility: z.enum(['public', 'private']).default('private'),
   tags: z.array(z.string()).optional(),
   image: z.string().optional(),
+  shareImage: z
+    .object({
+      src: z.string().regex(/^\/(?!\/)[^\\\s]+$/),
+      alt: z.string().trim().min(1),
+    })
+    .optional(),
   readingTime: z.number().optional(),
   featured: z.boolean().optional(),
   updated: z.string().optional(),

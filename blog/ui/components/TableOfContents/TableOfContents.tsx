@@ -16,7 +16,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
-    if (items.length === 0) {
+    if (items.length < 2) {
       return;
     }
 
@@ -43,32 +43,44 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
 
   if (items.length < 2) return null;
 
+  const links = (
+    <ol className="ark-article-toc-list">
+      {items.map((item, index) => (
+        <li key={item.id}>
+          <a
+            href={`#${item.id}`}
+            aria-current={activeId === item.id ? 'location' : undefined}
+            className={[
+              'ark-article-toc-link',
+              item.level === 3 && 'ark-article-toc-link-level-3',
+              item.level > 3 && 'ark-article-toc-link-level-4',
+              activeId === item.id && 'ark-article-toc-link-active',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <span aria-hidden="true" className="ark-article-toc-number">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span>{item.text}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <nav className="ark-article-toc" aria-label="이 글의 목차">
-      <p className="ark-article-toc-title">목차</p>
-      <ol className="ark-article-toc-list">
-        {items.map((item, index) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              aria-current={activeId === item.id ? 'location' : undefined}
-              className={[
-                'ark-article-toc-link',
-                item.level === 3 && 'ark-article-toc-link-level-3',
-                item.level > 3 && 'ark-article-toc-link-level-4',
-                activeId === item.id && 'ark-article-toc-link-active',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <span aria-hidden="true" className="ark-article-toc-number">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span>{item.text}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <div className="ark-article-toc-desktop">
+        <p className="ark-article-toc-title">목차</p>
+        {links}
+      </div>
+      <details className="ark-article-toc-mobile">
+        <summary className="ark-article-toc-title">
+          목차 {items.length}개
+        </summary>
+        {links}
+      </details>
     </nav>
   );
 }

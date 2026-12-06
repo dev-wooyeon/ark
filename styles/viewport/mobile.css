@@ -33,6 +33,35 @@
     padding-top: var(--space-6);
   }
 
+  .ark-article-title {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .ark-article-toc {
+    margin: var(--space-6) 0;
+    padding: 0;
+  }
+
+  .ark-article-toc-desktop {
+    display: none;
+  }
+
+  .ark-article-toc-mobile {
+    display: block;
+  }
+
+  .ark-article-toc-title {
+    cursor: pointer;
+    padding: var(--space-3) 0;
+    line-height: 1.5rem;
+    color: var(--color-text-secondary);
+  }
+
+  .ark-article-toc-list {
+    margin: 0 0 var(--space-4);
+  }
+
   .ark-article-header {
     margin-bottom: var(--space-6);
   }

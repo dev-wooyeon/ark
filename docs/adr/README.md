@@ -74,6 +74,7 @@ ADR은 AI 협업 가이드와 별개의 문서다. 사람이 결정했든 AI가 
 | [0054](0054-adopt-cool-paper-and-plum-accent-palette.md)                            | Accepted   | 차가운 종이와 매화색 포인트 팔레트를 채택한다                 |
 | [0055](0055-pin-quality-runner-to-ubuntu-24-04.md) | Accepted | Quality CI 실행 환경을 Ubuntu 24.04로 고정한다 |
 | [0056](0056-use-a-shared-navigation-grid.md) | Accepted | 홈과 내부 페이지가 탐색 위치를 공유한다 |
+| [0057](0057-read-and-share-published-posts.md) | Accepted | 글 목록과 목차를 HTML로 제공하고 공유 사진을 명시한다 |
 
 ## 작성 조건
 
