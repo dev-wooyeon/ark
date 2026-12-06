@@ -13,7 +13,8 @@ import {
 } from '@/blog/ui/components';
 import JsonLd from '@/infra/seo/JsonLd';
 import { getMDXComponents } from '@/blog/ui/mdx/components';
-import { SITE_AUTHOR, createSiteUrl } from '@/site/config/site';
+import type { FeedFrontmatter } from '@/blog/model/types';
+import { SITE_AUTHOR, SITE_URL, createSiteUrl } from '@/site/config/site';
 
 const shouldIncludePrivatePreview = process.env.NODE_ENV === 'development';
 
@@ -21,15 +22,16 @@ function createPostUrl(slug: string): string {
   return createSiteUrl(`/blog/${slug}`);
 }
 
-function createPostOgImageUrl({
+function getPostShareImage({
   title,
   date,
   tags,
-}: {
-  title: string;
-  date: string;
-  tags?: string[];
-}): string {
+  shareImage,
+}: Pick<FeedFrontmatter, 'title' | 'date' | 'tags' | 'shareImage'>) {
+  if (shareImage) {
+    return { url: new URL(shareImage.src, SITE_URL).href, alt: shareImage.alt };
+  }
+
   const params = new URLSearchParams({
     title,
     date,
@@ -39,7 +41,12 @@ function createPostOgImageUrl({
     params.set('tags', tags.join(','));
   }
 
-  return `${createSiteUrl('/api/og')}?${params.toString()}`;
+  return {
+    url: `${createSiteUrl('/api/og')}?${params}`,
+    alt: title,
+    width: 1200,
+    height: 630,
+  };
 }
 
 export async function generateStaticParams() {
@@ -61,7 +68,7 @@ export async function generateMetadata({
   }
 
   const postUrl = createPostUrl(post.slug);
-  const ogImageUrl = createPostOgImageUrl(post);
+  const shareImage = getPostShareImage(post);
   const modifiedTime = post.updated ?? post.date;
 
   return {
@@ -79,25 +86,13 @@ export async function generateMetadata({
       modifiedTime,
       authors: [SITE_AUTHOR.name],
       tags: post.tags,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
+      images: [shareImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: [
-        {
-          url: ogImageUrl,
-          alt: post.title,
-        },
-      ],
+      images: [shareImage],
     },
   };
 }
@@ -128,11 +123,11 @@ export default async function BlogPostPage({
   const readingTimeLabel = post.readingTime ? `약 ${post.readingTime}분` : null;
   const mdxComponents = getMDXComponents({});
   const postUrl = createPostUrl(post.slug);
-  const ogImageUrl = createPostOgImageUrl(post);
+  const shareImage = getPostShareImage(post);
   const modifiedTime = post.updated ?? post.date;
 
   return (
-    <>
+    <main>
       <ReadingProgress />
 
       <article className="ark-article">
@@ -144,7 +139,7 @@ export default async function BlogPostPage({
             </span>
             <h1 className="ark-article-title">{post.title}</h1>
             <div className="ark-article-meta">
-              <time>{formattedDate}</time>
+              <time dateTime={post.date}>{formattedDate}</time>
               {readingTimeLabel && (
                 <>
                   <span className="h-1 w-1 rounded-full bg-[var(--color-divider)]" />
@@ -189,12 +184,12 @@ export default async function BlogPostPage({
           },
           datePublished: post.date,
           dateModified: modifiedTime,
-          image: [ogImageUrl],
+          image: [shareImage.url],
           keywords: post.tags ?? [],
           inLanguage: 'ko-KR',
           isAccessibleForFree: true,
         }}
       />
-    </>
+    </main>
   );
 }

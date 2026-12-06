@@ -7,6 +7,10 @@
   "contentType": "retrospective",
   "tags": ["Life", "Career", "Essay"],
   "image": "/assets/posts/2026-year-in-review/thumbnail.jpg",
+  "shareImage": {
+    "src": "/assets/posts/2026-year-in-review/thumbnail.jpg",
+    "alt": "키보드 옆에 펼친 노트에 붓펜으로 쓴 진인사대천명 여섯 글자"
+  },
   "featured": false,
   "visibility": "public"
 }

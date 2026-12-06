@@ -1,15 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import PostList from './PostList/PostList';
 import type { FeedData } from '@/blog/model/types';
-
-vi.mock('framer-motion', () => ({
-  motion: {
-    div: ({ children, ...props }: { children: React.ReactNode }) => (
-      <div {...props}>{children}</div>
-    ),
-  },
-}));
 
 const samplePosts: FeedData[] = [
   {
@@ -66,7 +58,7 @@ describe('PostList', () => {
     render(<PostList posts={samplePosts} layout="archive" />);
 
     expect(screen.getByRole('list')).toBeInTheDocument();
-    expect(screen.getByRole('list')).toHaveClass('space-y-2');
+    expect(screen.getByRole('list')).toHaveClass('gap-2');
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(
       screen.getByRole('link', { name: /2026\.02\.01 첫 번째 글/ })
